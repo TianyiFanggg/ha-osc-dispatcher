@@ -1,6 +1,6 @@
 [project]
 name = "ha-osc-dispatcher"
-version = "0.1.0"
+version = "0.1.1"
 description = "Incoming OSC messages trigger native Home Assistant actions"
 requires-python = ">=3.13.2"
 dependencies = ["python-osc==1.10.2"]

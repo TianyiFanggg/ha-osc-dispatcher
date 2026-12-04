@@ -1,10 +1,12 @@
+<img alt="OSC Dispatcher: toggle switch with an OSC slash and an orange knob" src="custom_components/osc_dispatcher/brand/icon@2x.png" width="160" height="160">
+
 # OSC Dispatcher
 
 **Incoming OSC message → Home Assistant actions.**
 
 An independent Home Assistant custom integration for triggering scenes, switches,
 scripts and other native HA actions from TouchOSC, TouchDesigner, QLab or another
-OSC sender. Version **0.1.0**.
+OSC sender. Version **0.1.1** (adds the integration icon; no functional changes).
 
 This is an independent community integration, not an official Home Assistant,
 Open Home Foundation or HACS product. Names of compatible projects identify
