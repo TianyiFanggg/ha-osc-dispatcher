@@ -1,4 +1,4 @@
-<img alt="OSC Dispatcher: toggle switch with an OSC slash and an orange knob" src="custom_components/osc_dispatcher/brand/icon@2x.png" width="160" height="160">
+<img alt="OSC Dispatcher: blue toggle switch whose orange knob carries the OSC slash" src="custom_components/osc_dispatcher/brand/icon@2x.png" width="160" height="160">
 
 # OSC Dispatcher
 
