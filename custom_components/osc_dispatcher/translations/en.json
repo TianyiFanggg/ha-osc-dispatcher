@@ -1,0 +1,87 @@
+{
+  "title": "OSC Dispatcher",
+  "config": {
+    "step": {
+      "user": {
+        "title": "OSC Dispatcher",
+        "description": "Receive OSC messages and trigger Home Assistant actions. After setup, open Configure to add your first trigger.",
+        "data": {"port": "UDP listen port", "allowed_sources": "Allowed sender IP addresses"},
+        "data_description": {"port": "Send OSC to your Home Assistant IP and this UDP port.", "allowed_sources": "Optional. Enter one IPv4 address per line. Leave blank to accept messages from any sender that can reach this port."}
+      }
+    },
+    "error": {
+      "invalid_sources": "Enter valid IPv4 addresses, one per line.",
+      "port_in_use": "Another OSC Dispatcher listener already uses this port.",
+      "cannot_bind": "Cannot open this UDP port. It may already be in use."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OSC Dispatcher",
+        "menu_options": {"add": "Add trigger", "edit": "Edit trigger", "delete": "Delete trigger", "monitor": "Recent messages / Learn address", "listener": "Listener settings"}
+      },
+      "listener": {
+        "title": "Listener settings",
+        "description": "Saving applies these settings and restarts this listener. Existing trigger mappings are preserved.",
+        "data": {"port": "UDP listen port", "allowed_sources": "Allowed sender IP addresses"},
+        "data_description": {"allowed_sources": "Optional. One IPv4 address per line; blank accepts all reachable senders."}
+      },
+      "trigger": {
+        "title": "OSC trigger",
+        "description": "Map one exact OSC address to Home Assistant actions. Address matching is case-sensitive. Configure the actions on the next screen.",
+        "data": {
+          "name": "Name",
+          "address": "OSC address",
+          "match": "When to trigger",
+          "argument_index": "Argument index",
+          "expected": "Expected value",
+          "cooldown_ms": "Cooldown (ms)",
+          "enabled": "Enabled"
+        },
+        "data_description": {
+          "address": "For example /artnet/on or /scene/evening. Wildcards are not supported in this version.",
+          "match": "Choose Argument > 0 for buttons that send 1 on press and 0 on release. Every message also accepts messages with no arguments.",
+          "argument_index": "0 is the first argument, 1 is the second. Ignored for Every message.",
+          "expected": "Used only for Argument equals. Enter JSON: 1, 0.5, true, false, null, or a quoted string such as \"go\". Numbers and strings are distinct.",
+          "cooldown_ms": "Ignore repeated matches during this period. An already-running action sequence is never started again or queued."
+        }
+      },
+      "actions": {
+        "title": "Actions for {name}",
+        "description": "Use Home Assistant's action editor to turn on a switch, activate a scene, run a script, or perform several actions in order. Templates can use trigger.address, trigger.args, trigger.source_ip and trigger.source_port.",
+        "data": {"actions": "Actions"}
+      },
+      "edit": {"title": "Edit trigger", "data": {"trigger_id": "Trigger"}},
+      "delete": {"title": "Delete trigger", "data": {"trigger_id": "Trigger"}},
+      "delete_confirm": {"title": "Delete {name}", "description": "Remove this OSC mapping. Its target scenes, scripts and devices are not deleted.", "data": {"confirm": "Delete this trigger"}},
+      "monitor": {
+        "title": "Recent OSC messages",
+        "description": "Send a message from TouchOSC, TouchDesigner, QLab or another OSC sender. Select Refresh messages and submit to update this view. Select a received message to create a trigger using its address.\n\n```text\n{summary}\n```",
+        "data": {"message": "Refresh or learn an address"}
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a trigger name.",
+      "invalid_address": "Enter an exact OSC address beginning with /. Spaces, wildcards, empty path segments and trailing slashes are not supported.",
+      "invalid_match": "Choose a supported match mode.",
+      "invalid_index": "Argument index must be an integer from 0 to 63.",
+      "invalid_cooldown": "Cooldown must be between 0 and 60000 ms.",
+      "invalid_expected": "Enter a JSON scalar, such as 1, true or \"go\".",
+      "empty_actions": "Add at least one Home Assistant action.",
+      "invalid_actions": "The action sequence is invalid. Check its required fields and templates.",
+      "invalid_sources": "Enter valid IPv4 addresses, one per line.",
+      "port_in_use": "Another OSC Dispatcher listener already uses this port.",
+      "cannot_bind": "Cannot open this UDP port. It may already be in use."
+    },
+    "abort": {
+      "config_changed": "The configuration changed while this form was open. Reopen Configure and try again.",
+      "too_many_triggers": "This listener already has the maximum of 128 triggers."
+    }
+  },
+  "selector": {
+    "match": {
+      "options": {"any": "Every message", "positive": "Argument > 0 (button press)", "equals": "Argument equals"}
+    }
+  }
+}

@@ -1,0 +1,24 @@
+[project]
+name = "ha-osc-dispatcher"
+version = "0.1.0"
+description = "Incoming OSC messages trigger native Home Assistant actions"
+requires-python = ">=3.13.2"
+dependencies = ["python-osc==1.10.2"]
+
+[project.optional-dependencies]
+test = ["homeassistant==2026.2.3", "pytest>=8", "pytest-asyncio>=1", "ruff"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
