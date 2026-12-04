@@ -149,7 +149,7 @@ def test_packaged_manifest_and_translations():
 async def test_discovered_integration_starts_real_config_flow(hass):
     loader.async_setup(hass)
     integration = await loader.async_get_integration(hass, DOMAIN)
-    assert integration.version == "0.1.0"
+    assert integration.version == "0.1.1"
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] == "form"
     assert result["step_id"] == "user"
